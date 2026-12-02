@@ -128,31 +128,54 @@ export function seedDB() {
       { id: uid('mn'), name: 'Tanujoy Mallick', subject: 'General Studies', phone: '919749587349', photo: 'tanujoy.png' },
       { id: uid('mn'), name: 'Prakash Sarkar', subject: 'Mathematics and Reasoning', phone: '917384644030', photo: 'prakash.png' },
       { id: uid('mn'), name: 'Maharup Tarafder', subject: 'General Science, Static GK & Current Affairs', phone: '918327416813', photo: 'maharup.png' },
+      { id: uid('mn'), name: 'Bipul Sarkar', subject: 'English and Reasoning', phone: '918436845578', photo: '' },
       { id: uid('mn'), name: 'Santu Sarkar', subject: 'English', phone: '919609383892', photo: 'santu.png' },
+      { id: uid('mn'), name: 'Pranab Sadhukhan', subject: 'English and Reasoning', phone: '917407879095', photo: 'pranab.png' },
     ],
     urgentNotices: [],
   };
 }
 
-// Faculty update: Prakash Sarkar now teaches "Mathematics and Reasoning", and Pranab Sadhukhan has
-// been replaced by Santu Sarkar (English). The mentors list also lives in the live database, so this
-// is applied every time mentors are loaded (initial load AND live sync). It is safe to run repeatedly
-// and keeps each mentor's existing id.
+// Faculty list (fixed order): 1 Tanujoy Mallick, 2 Prakash Sarkar, 3 Maharup Tarafder,
+// 4 Bipul Sarkar, 5 Santu Sarkar, 6 Pranab Sadhukhan. The mentors list also lives in the live
+// database, so this is applied every time mentors are loaded (initial load AND live sync).
+// It is safe to run repeatedly: existing mentors keep their id, photo and other details, any
+// missing mentor is added, and the list always comes out in the order above.
 export function applyMentorUpdates(mentors) {
   if (!Array.isArray(mentors)) return mentors;
-  const updated = mentors.map((m) => {
-    if (!m || typeof m.name !== 'string') return m;
-    if (m.name === 'Prakash Sarkar') return { ...m, subject: 'Mathematics and Reasoning' };
-    if (/pranab/i.test(m.name)) return { ...m, name: 'Santu Sarkar', subject: 'English', phone: '919609383892', photo: 'santu.png' };
-    return m;
-  });
-  const seen = new Set();
-  return updated.filter((m) => {
-    if (!m || typeof m.name !== 'string') return true;
-    if (seen.has(m.name)) return false;
-    seen.add(m.name);
-    return true;
-  });
+  const list = mentors.filter((m) => m && typeof m.name === 'string');
+  const used = new Set();
+  const pick = (re) => {
+    const found = list.find((m) => re.test(m.name) && !used.has(m));
+    if (found) used.add(found);
+    return found;
+  };
+  const tanujoy = pick(/tanujoy/i);
+  const prakash = pick(/prakash/i);
+  const maharup = pick(/maharup/i);
+  const bipul = pick(/bipul/i);
+  const santu = pick(/santu/i);
+  const pranab = pick(/pranab/i);
+
+  const team = [
+    tanujoy || { id: 'mn_tanujoy', name: 'Tanujoy Mallick', subject: 'General Studies', phone: '919749587349', photo: 'tanujoy.png' },
+    prakash
+      ? { ...prakash, subject: 'Mathematics and Reasoning' }
+      : { id: 'mn_prakash', name: 'Prakash Sarkar', subject: 'Mathematics and Reasoning', phone: '917384644030', photo: 'prakash.png' },
+    maharup || { id: 'mn_maharup', name: 'Maharup Tarafder', subject: 'General Science, Static GK & Current Affairs', phone: '918327416813', photo: 'maharup.png' },
+    bipul
+      ? { ...bipul, name: 'Bipul Sarkar', subject: 'English and Reasoning', phone: '918436845578' }
+      : { id: 'mn_bipul', name: 'Bipul Sarkar', subject: 'English and Reasoning', phone: '918436845578', photo: '' },
+    santu
+      ? { ...santu, name: 'Santu Sarkar', subject: 'English', photo: santu.photo || 'santu.png' }
+      : { id: 'mn_santu', name: 'Santu Sarkar', subject: 'English', phone: '919609383892', photo: 'santu.png' },
+    pranab
+      ? { ...pranab, name: 'Pranab Sadhukhan', subject: 'English and Reasoning', phone: '917407879095', photo: pranab.photo || 'pranab.png' }
+      : { id: 'mn_pranab', name: 'Pranab Sadhukhan', subject: 'English and Reasoning', phone: '917407879095', photo: 'pranab.png' },
+  ];
+  // Any other mentor already in the database stays, after the six above.
+  const others = list.filter((m) => !used.has(m));
+  return team.concat(others);
 }
 
 export function normalizeDB(db) {
@@ -184,7 +207,7 @@ export function normalizeDB(db) {
   }
   (db.mentors || []).forEach((m) => { if (m.name === 'Tanujoy Mallick') { m.subject = 'General Studies'; delete m.nameBn; } });
   db.mentors = applyMentorUpdates(db.mentors);
-  const mentorPhotoByName = { 'Tanujoy Mallick': 'tanujoy.png', 'Prakash Sarkar': 'prakash.png', 'Maharup Tarafder': 'maharup.png', 'Santu Sarkar': 'santu.png' };
+  const mentorPhotoByName = { 'Tanujoy Mallick': 'tanujoy.png', 'Prakash Sarkar': 'prakash.png', 'Maharup Tarafder': 'maharup.png', 'Santu Sarkar': 'santu.png', 'Pranab Sadhukhan': 'pranab.png' };
   (db.mentors || []).forEach((m) => { if (!m.photo && mentorPhotoByName[m.name]) m.photo = mentorPhotoByName[m.name]; });
   return db;
 }
