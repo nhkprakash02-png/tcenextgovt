@@ -128,7 +128,7 @@ export function seedDB() {
       { id: uid('mn'), name: 'Tanujoy Mallick', subject: 'General Studies', phone: '919749587349', photo: 'tanujoy.png' },
       { id: uid('mn'), name: 'Prakash Sarkar', subject: 'Mathematics and Reasoning', phone: '917384644030', photo: 'prakash.png' },
       { id: uid('mn'), name: 'Maharup Tarafder', subject: 'General Science, Static GK & Current Affairs', phone: '918327416813', photo: 'maharup.png' },
-      { id: uid('mn'), name: 'Bipul Sarkar', subject: 'English and Reasoning', phone: '918436845578', photo: '' },
+      { id: uid('mn'), name: 'Bipul Sarkar', subject: 'English and Reasoning', phone: '918436845578', photo: 'bipul.png' },
       { id: uid('mn'), name: 'Santu Sarkar', subject: 'English', phone: '919609383892', photo: 'santu.png' },
       { id: uid('mn'), name: 'Pranab Sadhukhan', subject: 'English and Reasoning', phone: '917407879095', photo: 'pranab.png' },
     ],
@@ -165,7 +165,7 @@ export function applyMentorUpdates(mentors) {
     maharup || { id: 'mn_maharup', name: 'Maharup Tarafder', subject: 'General Science, Static GK & Current Affairs', phone: '918327416813', photo: 'maharup.png' },
     bipul
       ? { ...bipul, name: 'Bipul Sarkar', subject: 'English and Reasoning', phone: '918436845578' }
-      : { id: 'mn_bipul', name: 'Bipul Sarkar', subject: 'English and Reasoning', phone: '918436845578', photo: '' },
+      : { id: 'mn_bipul', name: 'Bipul Sarkar', subject: 'English and Reasoning', phone: '918436845578', photo: 'bipul.png' },
     santu
       ? { ...santu, name: 'Santu Sarkar', subject: 'English', photo: santu.photo || 'santu.png' }
       : { id: 'mn_santu', name: 'Santu Sarkar', subject: 'English', phone: '919609383892', photo: 'santu.png' },
