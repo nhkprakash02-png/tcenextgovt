@@ -17,12 +17,12 @@ export default function Mentors() {
         <p className="text-xs tracking-widest muted uppercase mb-1">Meet the team</p>
         <h2 className="font-display font-800 text-2xl sm:text-3xl">Our <span className="gold-text">Expert Mentors</span></h2>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10">
+      <div className="flex flex-wrap justify-center gap-x-5 gap-y-10">
         {DB.mentors.map((m) => {
           const photoSrc = MENTOR_PHOTO_OVERRIDE[m.name] || m.photo;
           const initials = m.name.split(' ').map((w) => w[0]).join('').slice(0, 2);
           return (
-            <div key={m.id} className="card glow-border rounded-2xl pt-0 pb-5 px-5 text-center">
+            <div key={m.id} className="card glow-border rounded-2xl pt-0 pb-5 px-5 text-center w-full sm:w-[calc((100%_-_1.25rem)_/_2)] lg:w-[calc((100%_-_3.75rem)_/_4)]">
               <div className="relative -mt-8 mb-3 flex justify-center">
                 {photoSrc ? (
                   <img src={`/${photoSrc}`} className="w-16 h-16 rounded-full object-cover ring-4 shadow-lg" style={{ '--tw-ring-color': 'var(--bg)' }} alt={m.name} />
